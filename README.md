@@ -1,0 +1,12 @@
+# CBSE Notes
+
+Colourful, interactive revision notes for CBSE students.
+
+## 👉 [Open the notes website](https://rudraksh-upadhyay.github.io/CBSE-NOTES/)
+
+## Class 8
+
+| Subject | Chapter | Open |
+|---|---|---|
+| Social Science | Ch. 2: India's Long Road to Independence | [Open notes](https://rudraksh-upadhyay.github.io/CBSE-NOTES/class%208th/SST/Indias-Long-Road-to-Independence-Notes.html) |
+| AI | Data and Fairness in AI | [Open notes](https://rudraksh-upadhyay.github.io/CBSE-NOTES/class%208th/AI/Data-and-Fairness-in-AI-Notes.html) |
