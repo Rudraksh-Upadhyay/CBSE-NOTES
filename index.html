@@ -17,7 +17,6 @@
   body{
     margin:0; min-height:100vh; color:var(--ink); background:var(--bg);
     font:18px/1.6 'Kalam',cursive; overflow-x:hidden;
-    /* notebook ruled lines + pink margin line */
     background-image:
       linear-gradient(90deg,transparent 58px,rgba(255,46,147,.35) 58px,rgba(255,46,147,.35) 60px,transparent 60px),
       repeating-linear-gradient(transparent 0 33px,rgba(130,150,255,.08) 33px 34px);
@@ -29,97 +28,171 @@
   .orbs i:nth-child(3){width:300px;height:300px;background:var(--purple);top:40%;left:55%;animation-delay:-12s}
   @keyframes float{to{transform:translate(60px,-40px) scale(1.15)}}
 
-  main{max-width:900px;margin:0 auto;padding:56px 24px 40px 84px}
+  main{max-width:960px;margin:0 auto;padding:48px 24px 40px 84px}
+  header a{text-decoration:none}
   header h1{
-    font-family:'Permanent Marker',cursive; font-size:clamp(2.6rem,7vw,4.4rem);
+    font-family:'Permanent Marker',cursive; font-size:clamp(2.4rem,7vw,4.2rem);
     margin:0; line-height:1.05; letter-spacing:1px;
     background:linear-gradient(90deg,var(--orange),var(--yellow),var(--green),var(--cyan));
     -webkit-background-clip:text; background-clip:text; color:transparent;
     transform:rotate(-2deg); display:inline-block;
   }
-  header p{margin:10px 0 0;color:var(--soft);font-size:1.15rem}
-  header p b{color:var(--yellow);font-weight:700}
+  header p{margin:10px 0 0;color:var(--soft);font-size:1.1rem}
+  header p b{color:var(--yellow)}
 
-  .class-tag{
-    display:inline-block;margin:48px 0 20px;padding:4px 18px;
-    font-family:'Caveat Brush',cursive;font-size:1.7rem;color:#05060b;
-    background:var(--yellow);border-radius:4px 14px 6px 12px;transform:rotate(-1.5deg);
-    box-shadow:0 0 24px rgba(255,230,0,.45);
+  /* breadcrumb */
+  nav.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:34px 0 6px;font-size:1.05rem}
+  nav.crumbs a,nav.crumbs span{padding:2px 12px;border-radius:999px;text-decoration:none}
+  nav.crumbs a{color:var(--cyan);border:1.5px dashed rgba(0,240,255,.5)}
+  nav.crumbs a:hover{background:rgba(0,240,255,.12)}
+  nav.crumbs span.here{color:#05060b;background:var(--yellow);font-weight:700}
+  nav.crumbs .sep{color:var(--soft);padding:0}
+
+  h2.step{
+    font-family:'Caveat Brush',cursive;font-size:2rem;font-weight:400;margin:18px 0 20px;
+    display:flex;align-items:center;gap:12px;
   }
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+  h2.step .num{
+    display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;
+    background:var(--pink);color:#fff;font-size:1.3rem;box-shadow:0 0 18px rgba(255,46,147,.6);
+  }
 
-  a.card{
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  #view{animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(12px)}}
+
+  .card{
     --c:var(--cyan);
-    position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;
+    position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;
     border-radius:18px;text-decoration:none;color:var(--ink);
     background:rgba(20,24,42,.72);backdrop-filter:blur(10px);
     border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);
-    box-shadow:0 0 0 rgba(0,0,0,0),inset 0 1px 0 rgba(255,255,255,.08);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
     transition:transform .25s,box-shadow .25s;
   }
   a.card:hover,a.card:focus-visible{
     transform:translateY(-6px) rotate(-.6deg);
-    box-shadow:0 0 34px color-mix(in srgb,var(--c) 45%,transparent);
-    outline:none;
+    box-shadow:0 0 34px color-mix(in srgb,var(--c) 45%,transparent);outline:none;
   }
-  a.card.sst{--c:var(--orange)}
-  a.card.ai{--c:var(--cyan)}
-  a.card.web{--c:var(--green)}
-  .subject{
+  .card.soon{opacity:.45;border-style:dashed}
+  .emoji{font-size:2.4rem;line-height:1}
+  .title{font-family:'Caveat Brush',cursive;font-size:1.8rem;line-height:1.15}
+  .big{font-family:'Permanent Marker',cursive;font-size:3rem;line-height:1;color:var(--c);text-shadow:0 0 22px color-mix(in srgb,var(--c) 60%,transparent)}
+  .big sup{font-size:1.2rem}
+  .meta{color:var(--soft);font-size:.98rem}
+  .tag{
     align-self:flex-start;font-family:'Caveat Brush',cursive;font-size:1.05rem;
     color:var(--c);border:1.5px dashed var(--c);border-radius:999px;padding:0 12px;
   }
-  .emoji{font-size:2.2rem;line-height:1;margin-top:6px}
-  .title{font-family:'Caveat Brush',cursive;font-size:1.75rem;line-height:1.15}
-  .meta{color:var(--soft);font-size:.98rem}
-  .go{margin-top:8px;font-weight:700;color:var(--c)}
+  .go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--c)}
   .go::after{content:" \2192";display:inline-block;transition:transform .2s}
   a.card:hover .go::after{transform:translateX(6px)}
 
   footer{margin-top:64px;color:var(--soft);font-size:.95rem;opacity:.8}
   @media (max-width:600px){
     body{background-image:repeating-linear-gradient(transparent 0 33px,rgba(130,150,255,.08) 33px 34px)}
-    main{padding:40px 18px}
+    main{padding:36px 18px}
   }
-  @media (prefers-reduced-motion:reduce){.orbs i{animation:none}a.card{transition:none}}
+  @media (prefers-reduced-motion:reduce){.orbs i,#view{animation:none}.card{transition:none}}
 </style>
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
 <main>
   <header>
-    <h1>CBSE Notes</h1>
+    <a href="#/"><h1>CBSE Notes</h1></a>
     <p>Colourful handwritten-style revision notes &middot; <b>Hinglish / English</b></p>
   </header>
-
-  <section>
-    <div class="class-tag">Class 8</div>
-    <div class="grid">
-      <a class="card sst" href="class%208th/SST/Indias-Long-Road-to-Independence-Notes.html">
-        <span class="subject">Social Science &middot; History</span>
-        <span class="emoji">📜</span>
-        <span class="title">India's Long Road to Independence</span>
-        <span class="meta">Mind-maps, timelines, memory tricks &amp; question bank</span>
-        <span class="go">Open notes</span>
-      </a>
-      <a class="card ai" href="class%208th/AI/Data-and-Fairness-in-AI-Notes.html">
-        <span class="subject">Artificial Intelligence</span>
-        <span class="emoji">🤖</span>
-        <span class="title">Data and Fairness in AI</span>
-        <span class="meta">Chapter 3 &middot; simple explanations, examples &amp; quick checks</span>
-        <span class="go">Open notes</span>
-      </a>
-      <a class="card web" href="class%208th/AI/More-on-HTML5-Notes.html">
-        <span class="subject">Artificial Intelligence</span>
-        <span class="emoji">💻</span>
-        <span class="title">More on HTML5</span>
-        <span class="meta">Chapter 7 &middot; lists, CSS3 properties, code examples &amp; exam map</span>
-        <span class="go">Open notes</span>
-      </a>
-    </div>
-  </section>
-
+  <nav class="crumbs" id="crumbs" aria-label="Breadcrumb"></nav>
+  <div id="view"></div>
   <footer>Made for CBSE students &middot; works on phone &amp; laptop</footer>
 </main>
+
+<script>
+/* ===== ADD NEW NOTES HERE =====
+   To add a chapter: put the HTML file in its folder, then add one line to "notes" below.
+   To add a subject or class: copy one block and change the names. */
+const DATA = [
+  { id:"8", name:"Class 8", color:"--yellow", subjects:[
+    { id:"science", name:"Science", emoji:"🧪", color:"--green", notes:[
+      { title:"The Amazing World of Solutes, Solvents & Solutions", chapter:"Chapter 9",
+        info:"Mixtures, solubility, density, all 7 activities & 12 exercises solved",
+        file:"class 8th/SCIENCE/Chapter9-Solutes-Solvents-Solutions-Notes-v2.html" },
+    ]},
+    { id:"sst", name:"Social Science", emoji:"🌏", color:"--orange", notes:[
+      { title:"India's Long Road to Independence", chapter:"Chapter 2 · History",
+        info:"Mind-maps, timelines, memory tricks & question bank",
+        file:"class 8th/SST/Indias-Long-Road-to-Independence-Notes.html" },
+    ]},
+    { id:"ai", name:"Artificial Intelligence", emoji:"🤖", color:"--cyan", notes:[
+      { title:"Data and Fairness in AI", chapter:"Chapter 3",
+        info:"Simple explanations, examples & quick checks",
+        file:"class 8th/AI/Data-and-Fairness-in-AI-Notes.html" },
+      { title:"More on HTML5", chapter:"Chapter 7",
+        info:"Lists, tables, CSS3, hyperlinks, images & frames",
+        file:"class 8th/AI/More-on-HTML5-Notes.html" },
+    ]},
+  ]},
+];
+/* ============================== */
+
+const $view = document.getElementById('view'), $crumbs = document.getElementById('crumbs');
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const countNotes = cls => cls.subjects.reduce((a, s) => a + s.notes.length, 0);
+
+function crumbs(list){
+  $crumbs.innerHTML = list.map((c, i) => i === list.length - 1
+    ? `<span class="here">${esc(c.name)}</span>`
+    : `<a href="${c.href}">${esc(c.name)}</a><span class="sep">›</span>`).join('');
+}
+function step(n, text){ return `<h2 class="step"><span class="num">${n}</span>${text}</h2>`; }
+
+function showClasses(){
+  crumbs([{name:'Classes'}]);
+  $view.innerHTML = step(1, 'Choose your class') + `<div class="grid">` +
+    DATA.map(c => `
+      <a class="card" style="--c:var(${c.color})" href="#/${c.id}">
+        <span class="big">${c.id}<sup>th</sup></span>
+        <span class="title">${esc(c.name)}</span>
+        <span class="meta">${plural(c.subjects.length,'subject')} · ${plural(countNotes(c),'chapter')}</span>
+        <span class="go">Open class</span>
+      </a>`).join('') +
+    `<div class="card soon"><span class="emoji">⏳</span><span class="title">More classes</span><span class="meta">Coming soon</span></div>` +
+    `</div>`;
+}
+function showSubjects(cls){
+  crumbs([{name:'Classes',href:'#/'},{name:cls.name}]);
+  $view.innerHTML = step(2, `${esc(cls.name)} · Choose a subject`) + `<div class="grid">` +
+    cls.subjects.map(s => `
+      <a class="card" style="--c:var(${s.color})" href="#/${cls.id}/${s.id}">
+        <span class="emoji">${s.emoji}</span>
+        <span class="title">${esc(s.name)}</span>
+        <span class="meta">${plural(s.notes.length,'chapter')}</span>
+        <span class="go">See notes</span>
+      </a>`).join('') + `</div>`;
+}
+function showNotes(cls, sub){
+  crumbs([{name:'Classes',href:'#/'},{name:cls.name,href:'#/'+cls.id},{name:sub.name}]);
+  $view.innerHTML = step(3, `${sub.emoji} ${esc(sub.name)} · Choose a chapter`) + `<div class="grid">` +
+    sub.notes.map(n => `
+      <a class="card" style="--c:var(${sub.color})" href="${encodeURI(n.file)}">
+        <span class="tag">${esc(n.chapter)}</span>
+        <span class="title">${esc(n.title)}</span>
+        <span class="meta">${esc(n.info)}</span>
+        <span class="go">Open notes</span>
+      </a>`).join('') + `</div>`;
+}
+
+function route(){
+  const [cid, sid] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+  const cls = DATA.find(c => c.id === cid), sub = cls && cls.subjects.find(s => s.id === sid);
+  if (sub) showNotes(cls, sub); else if (cls) showSubjects(cls); else showClasses();
+  $view.style.animation = 'none'; $view.offsetHeight; $view.style.animation = '';
+  window.scrollTo({top:0});
+}
+addEventListener('hashchange', route);
+route();
+</script>
 </body>
 </html>
